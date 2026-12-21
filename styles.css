@@ -35,6 +35,7 @@ body{
 img,svg{display:block}
 a{color:var(--navy);text-decoration:none}
 a:hover{color:var(--navy-700)}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--red);outline-offset:2px;border-radius:2px}
 
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
 
@@ -72,13 +73,13 @@ a:hover{color:var(--navy-700)}
 
 .nav-cta{display:flex;align-items:center;gap:8px;
   background:var(--navy);color:#fff;font-weight:600;font-size:15px;
-  padding:9px 16px;border-radius:3px;border:1px solid var(--navy);
+  padding:11px 16px;min-height:44px;border-radius:3px;border:1px solid var(--navy);
 }
 .nav-cta:hover{background:var(--navy-700);color:#fff}
 .nav-cta svg{width:16px;height:16px}
 
 .nav-toggle{display:none;background:none;border:1px solid var(--line);border-radius:3px;
-  width:42px;height:38px;cursor:pointer;align-items:center;justify-content:center}
+  width:44px;height:44px;cursor:pointer;align-items:center;justify-content:center}
 .nav-toggle svg{width:22px;height:22px;stroke:var(--navy)}
 
 /* ---------- buttons ---------- */
@@ -180,6 +181,7 @@ section.tint{background:var(--mist)}
 
 /* visit / contact blocks */
 .visit{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.visit.three{grid-template-columns:repeat(3,1fr)}
 .place{border:1px solid var(--line);border-radius:6px;padding:24px;background:#fff}
 .place .label{display:inline-block;font-size:13px;font-weight:600;letter-spacing:1.5px;
   color:var(--red);margin-bottom:8px}
@@ -268,7 +270,7 @@ section.tint{background:var(--mist)}
   .supply{grid-template-columns:1fr}
   .features{grid-template-columns:1fr}
   .feature{border-right:0}
-  .visit,.contact-grid{grid-template-columns:1fr}
+  .visit,.visit.three,.contact-grid{grid-template-columns:1fr}
   .foot-grid{grid-template-columns:1fr 1fr}
 }
 @media (max-width:640px){
