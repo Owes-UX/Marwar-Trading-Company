@@ -1,79 +1,60 @@
-# Marwar Trading Company — website
+# Marwar Trading Company
 
-A static website (plain HTML and CSS, no build step) for Marwar Trading Company,
-Jodhpur. It is ready to host on GitHub Pages.
+Website for Marwar Trading Company, a wholesale and retail automobile spare parts business in Jodhpur, Rajasthan. Built as a fast static site with no framework and no build step, hosted on GitHub Pages.
 
-## Files
+**Live:** https://owes-ux.github.io/Marwar-Trading-Company/
 
-| File | What it is |
-|------|------------|
-| `index.html` | Home |
-| `parts.html` | Parts catalogue |
-| `about.html` | About the firm |
-| `contact.html` | Contact details and enquiry form |
-| `privacy.html` | Privacy policy |
-| `terms.html` | Terms and conditions |
-| `styles.css` | All styling (shared by every page) |
-| `script.js` | Mobile menu toggle |
-| `favicon.svg` | Browser tab icon (the "M" tile) |
-| `apple-touch-icon.png` | Icon for iPhone/iPad home screen |
+## Overview
 
-All links are relative, so the site works both at `username.github.io/repo-name/`
-and later on your own domain.
+A static site presenting the firm's parts range, the brands it stocks, and its contact and enquiry options. Styling is a single hand-written stylesheet with no external UI libraries, so the site loads instantly and stays simple to maintain.
 
-## Put it live on GitHub Pages
+## Features
 
-You said you already created a repo and will clone it. Once the files are inside
-your cloned folder:
+- Responsive layout with a mobile navigation menu, from phone to desktop
+- Brands directory: a filterable wall of 49 stocked brands, each with its own detail page
+- Parts catalogue organised by vehicle system
+- WhatsApp, call and email enquiry actions throughout
+- Accessible focus states and 44px minimum tap targets
+- Privacy policy and terms pages
+- Custom SVG favicon and Apple touch icon
+
+## Tech
+
+- HTML5 and CSS3, hand-written, no framework or build step
+- Vanilla JavaScript for the mobile menu and brand filtering
+- Saira and Saira Condensed via Google Fonts
+- Hosted on GitHub Pages
+
+## Structure
 
 ```
-git add .                 # stages every new/changed file for the next commit
-git commit -m "Add company website"   # saves a snapshot with a message
-git push                  # uploads the commit to GitHub
+.
+├── index.html          Home
+├── parts.html          Parts catalogue
+├── brands.html         Brands directory (filterable)
+├── brand-*.html        49 individual brand pages
+├── about.html          About the firm
+├── contact.html        Contact and enquiry form
+├── privacy.html        Privacy policy
+├── terms.html          Terms and conditions
+├── styles.css          Shared stylesheet
+├── script.js           Mobile menu toggle
+├── favicon.svg         Browser tab icon
+└── apple-touch-icon.png
 ```
 
-Then on GitHub: open the repo, go to **Settings > Pages**, set **Source** to
-**Deploy from a branch**, pick the `main` branch and the `/root` folder, and
-Save. After a minute your site is live at `https://<your-username>.github.io/<repo-name>/`.
+All internal links are relative, so the site runs unchanged on the GitHub Pages URL or on a custom domain.
 
-The repo must be **Public** for Pages to work on a free account. The published
-page is public even if the repo were private, so nothing private is in these
-files (no bank details, no QR code, no certificates).
+## Local development
 
-## Before you launch publicly — checklist
+No tooling required. Clone the repository and serve the folder with any static server:
 
-1. **Enquiry form.** GitHub cannot send email by itself, so the form on
-   `contact.html` is wired to a free service called Formspree. Create a free
-   account at formspree.io, make a form that delivers to
-   `marwartradingcompany@aol.com`, copy its form ID, and in `contact.html`
-   replace `YOUR_FORM_ID` in this line:
-   `action="https://formspree.io/f/YOUR_FORM_ID"`.
-   Until you do this, the form will not send, but the WhatsApp, call and email
-   buttons work right away.
+```
+python3 -m http.server
+```
 
-2. **Custom domain.** Buy the domain, add it under **Settings > Pages > Custom
-   domain**, set the DNS records your registrar asks for, and tick **Enforce
-   HTTPS**. Keep the `CNAME` file that GitHub creates.
+Then open `http://localhost:8000`.
 
-3. **Turn on search listing.** Every page currently has
-   `<meta name="robots" content="noindex">`, which keeps it off Google while it
-   is a preview. Remove that line from all six pages when you are ready to be
-   found.
+## Deployment
 
-4. **Email on the domain.** When the domain email (for example
-   `info@yourdomain`) is ready, replace `marwartradingcompany@aol.com`
-   across the pages.
-
-5. **Legal review.** `privacy.html` and `terms.html` are plain-language drafts
-   based on how the business works. Have an accountant or lawyer review them
-   before relying on them.
-
-6. **Hindi check.** Ask a staff member to confirm the Hindi name
-   मारवाड़ ट्रेडिंग कम्पनी in the footer reads correctly.
-
-7. **Logo files (optional).** The header name and favicon are built in code. If
-   you want the final vector logo set, ask and I will export proper SVG and PNG
-   files to drop in.
-
-8. **Photos (optional).** When you have daylight photos of the shop and stock,
-   they can be added to the Home and About pages.
+The site is served from the `main` branch via GitHub Pages (Settings > Pages > Deploy from a branch, `main` / root). Every push to `main` republishes the live site.
