@@ -368,3 +368,255 @@ html.js-anim .reveal.in{ opacity:1; transform:none; }
   html.js-anim .reveal{ animation:none !important; opacity:1 !important; transform:none !important; transition:none !important }
   .btn:hover,.bcard:hover,.place:hover,.nav-cta:active{ transform:none }
 }
+/* ================= PREMIUM VISUAL REFINEMENT =================
+   Additive overrides — preserves existing layout and behaviour.
+*/
+
+:root {
+  --navy: #102B4C;
+  --navy-deep: #091D34;
+  --navy-700: #1C4775;
+  --red: #D14A32;
+  --red-700: #B83A27;
+  --mist: #F4F6F8;
+  --line: #DCE3EA;
+  --line-soft: #EBEFF3;
+}
+
+body {
+  color: #172536;
+  line-height: 1.65;
+}
+
+.wrap { max-width: 1180px; }
+
+.site-header {
+  box-shadow: 0 3px 18px rgba(9,29,52,.045);
+}
+
+.site-header .wrap { height: 78px; }
+
+.brand .name { letter-spacing: .8px; }
+
+.nav { gap: 30px; }
+
+.nav a.navlink {
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.nav-cta, .btn { border-radius: 5px; }
+
+.nav-cta {
+  padding: 12px 18px;
+  box-shadow: 0 5px 14px rgba(9,29,52,.12);
+}
+
+.hero {
+  background: linear-gradient(
+    118deg, #091D34 0%, #12365D 68%, #17436B 100%
+  );
+}
+
+.hero::before {
+  opacity: .55;
+  background-size: 42px 42px;
+}
+
+.hero .wrap {
+  padding-top: 88px;
+  padding-bottom: 92px;
+  gap: 64px;
+}
+
+.hero h1 {
+  font-size: clamp(46px, 5.2vw, 66px);
+  letter-spacing: -.4px;
+  max-width: 13ch;
+}
+
+.hero p.lede {
+  font-size: 19px;
+  color: #D2DDE8;
+  max-width: 49ch;
+}
+
+.spec {
+  background: rgba(255,255,255,.075);
+  border-color: rgba(255,255,255,.2);
+  box-shadow: 0 20px 55px rgba(0,0,0,.12);
+}
+
+section { padding: 76px 0; }
+
+section.tint {
+  background: linear-gradient(180deg,#F5F7F9,#F0F3F6);
+}
+
+.sec-head { margin-bottom: 38px; }
+
+.sec-head .tick {
+  width: 5px;
+  height: 34px;
+  margin-top: 1px;
+  border-radius: 4px;
+}
+
+.sec-head h2 {
+  font-size: clamp(30px,3vw,38px);
+  letter-spacing: -.25px;
+}
+
+.sec-head p { line-height: 1.6; }
+
+.supply .col,
+.features,
+.place,
+.form,
+.bcard {
+  border-radius: 9px;
+}
+
+.supply .col,
+.features,
+.place,
+.form {
+  box-shadow: 0 8px 26px rgba(16,43,76,.045);
+}
+
+.supply .col > h3 {
+  background: linear-gradient(110deg,var(--navy),#1B4774);
+}
+
+.supply li {
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+
+.feature { padding: 30px 26px; }
+
+.feature .ico {
+  background: #EEF3F8;
+  border-radius: 8px;
+  padding: 7px;
+  width: 42px;
+  height: 42px;
+}
+
+.feature .ico svg {
+  width: 28px;
+  height: 28px;
+}
+
+.strip {
+  background: linear-gradient(110deg,#102B4C,#19436D);
+  border-radius: 9px;
+  padding: 34px 36px;
+}
+
+.place { padding: 27px; }
+
+.form { padding: 28px; }
+
+.form input,
+.form textarea,
+.form select {
+  border-radius: 5px;
+  padding: 13px 14px;
+}
+
+.form input:focus,
+.form textarea:focus,
+.form select:focus {
+  outline: 2px solid rgba(16,43,76,.18);
+  border-color: var(--navy);
+}
+
+.page-head {
+  background: linear-gradient(118deg,#091D34,#143B63);
+}
+
+.page-head .wrap {
+  padding-top: 62px;
+  padding-bottom: 66px;
+}
+
+.page-head h1 {
+  font-size: clamp(36px,4vw,50px);
+}
+
+.ptable { border-radius: 8px; }
+
+.ptable th { background: var(--navy); }
+
+.bfilter { gap: 10px; }
+
+.bchip {
+  border-radius: 5px;
+  padding: 10px 16px;
+}
+
+.bgrid { gap: 18px; }
+
+.bcard {
+  box-shadow: 0 5px 18px rgba(16,43,76,.035);
+}
+
+.bcard:hover {
+  box-shadow: 0 14px 30px rgba(16,43,76,.11);
+  transform: translateY(-3px);
+}
+
+.blogo {
+  height: 84px;
+  background: linear-gradient(180deg,#fff,#FBFCFD);
+}
+
+.bmeta { padding: 12px 16px; }
+
+.site-footer {
+  background: linear-gradient(125deg,#091D34,#102B4C);
+  padding-top: 60px;
+}
+
+.site-footer .fname { letter-spacing: .7px; }
+
+.btn:hover,
+.nav-cta:hover {
+  box-shadow: 0 8px 20px rgba(9,29,52,.16);
+}
+
+a { transition: color .18s ease; }
+
+@media(max-width:900px) {
+  .hero .wrap {
+    padding-top: 62px;
+    padding-bottom: 66px;
+    gap: 38px;
+  }
+
+  section { padding: 60px 0; }
+}
+
+@media(max-width:640px) {
+  .site-header .wrap { height: 70px; }
+
+  .site-header.open .mnav { top: 70px; }
+
+  .hero .wrap {
+    padding-top: 48px;
+    padding-bottom: 54px;
+  }
+
+  .hero h1 { font-size: 39px; }
+
+  section { padding: 50px 0; }
+
+  .strip { padding: 26px 24px; }
+
+  .form { padding: 20px; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .bcard:hover { transform: none; }
+}
