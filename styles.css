@@ -319,3 +319,52 @@ section.tint{background:var(--mist)}
 .brandhead p{margin:4px 0 0;color:#C9D6E4;font-size:16px}
 @media (max-width:900px){ .bgrid{grid-template-columns:repeat(3,1fr)} }
 @media (max-width:640px){ .bgrid{grid-template-columns:repeat(2,1fr)} .brandhead{gap:12px} .bmark{width:72px;height:54px} }
+
+/* ================= motion & transitions ================= */
+
+/* Smooth cross-page navigation (native View Transitions; ignored where unsupported) */
+@view-transition { navigation: auto; }
+::view-transition-old(root),
+::view-transition-new(root){ animation-duration:260ms; animation-timing-function:cubic-bezier(.4,0,.2,1); }
+.site-header{ view-transition-name:site-header; transition:box-shadow .25s ease, background-color .25s ease; }
+.site-footer{ view-transition-name:site-footer; }
+
+/* Header lifts off the page once scrolled */
+.site-header.scrolled{ background:rgba(255,255,255,0.93);
+  box-shadow:0 1px 0 rgba(20,50,87,.06), 0 10px 26px -18px rgba(20,50,87,.5); }
+
+/* First-paint reveal for the hero / page banner */
+@keyframes riseIn{ from{opacity:0; transform:translateY(16px)} to{opacity:1; transform:none} }
+html.js-anim .hero .wrap,
+html.js-anim .page-head .wrap{ animation:riseIn .55s cubic-bezier(.2,.6,.2,1) both; }
+
+/* Reveal sections as they scroll into view */
+html.js-anim .reveal{ opacity:0; transform:translateY(18px);
+  transition:opacity .6s cubic-bezier(.2,.6,.2,1), transform .6s cubic-bezier(.2,.6,.2,1); }
+html.js-anim .reveal.in{ opacity:1; transform:none; }
+
+/* Micro-interactions */
+.btn{ transition:background .15s, color .15s, border-color .15s, transform .12s ease, box-shadow .2s ease; }
+.btn:hover{ transform:translateY(-1px) }
+.btn:active{ transform:translateY(0) }
+.nav-cta{ transition:background .18s ease, transform .12s ease }
+.nav-cta:active{ transform:translateY(1px) }
+.bcard{ transition:border-color .18s ease, box-shadow .2s ease, transform .18s ease }
+.bcard:hover{ transform:translateY(-2px) }
+.place{ transition:border-color .18s ease, box-shadow .22s ease, transform .18s ease }
+.place:hover{ border-color:var(--navy); box-shadow:0 12px 32px -22px rgba(20,50,87,.55) }
+
+/* Animated underline on nav links (active link keeps its red bar) */
+.nav a.navlink{ position:relative }
+.nav a.navlink::after{ content:""; position:absolute; left:0; right:0; bottom:-2px; height:2px;
+  background:var(--navy); transform:scaleX(0); transform-origin:left; transition:transform .22s ease }
+.nav a.navlink:hover::after{ transform:scaleX(1) }
+.nav a.navlink.active::after{ display:none }
+
+@media (prefers-reduced-motion:reduce){
+  @view-transition{ navigation:none }
+  html.js-anim .hero .wrap,
+  html.js-anim .page-head .wrap,
+  html.js-anim .reveal{ animation:none !important; opacity:1 !important; transform:none !important; transition:none !important }
+  .btn:hover,.bcard:hover,.place:hover,.nav-cta:active{ transform:none }
+}
