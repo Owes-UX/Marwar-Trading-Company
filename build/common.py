@@ -2,9 +2,10 @@
 """Shared pieces for the Marwar Trading Company site build."""
 import json, urllib.parse
 
-# When the custom domain is live, change SITE_URL to it and BASE_PATH to "/".
-SITE_URL = "https://owes-ux.github.io/Marwar-Trading-Company/"
-BASE_PATH = "/Marwar-Trading-Company/"
+# Public address of the site. BASE_PATH is "/" on the custom domain.
+DOMAIN = "marwartrading.com"
+SITE_URL = "https://marwartrading.com/"
+BASE_PATH = "/"
 PHONE = "+91 99289 46786"
 TEL = "tel:+919928946786"
 WA = "https://wa.me/919928946786"

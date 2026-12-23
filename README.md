@@ -2,7 +2,7 @@
 
 Website for Marwar Trading Company, a wholesale and retail automobile spare parts business in Jodhpur, Rajasthan. A fast static site with no framework, generated from shared templates by a small Python build script and hosted on GitHub Pages.
 
-**Live:** https://owes-ux.github.io/Marwar-Trading-Company/
+**Live:** https://marwartrading.com
 
 ## Overview
 
@@ -64,7 +64,7 @@ Edit the files in `build/`, then regenerate the site:
 python3 build/build.py
 ```
 
-The script rewrites the HTML pages in the repository root. When the custom domain goes live, update `SITE_URL` and `BASE_PATH` in `build/common.py` and rebuild.
+The script rewrites the HTML pages in the repository root. The domain, canonical URLs, `sitemap.xml`, `robots.txt` and `CNAME` all come from `DOMAIN` and `SITE_URL` in `build/common.py`.
 
 To preview locally, serve the folder with any static server:
 
