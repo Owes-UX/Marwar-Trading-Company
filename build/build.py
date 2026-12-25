@@ -39,11 +39,11 @@ for name, html in pages.items():
 def write(name, text):
     with open(os.path.join(SITE, name), "w", encoding="utf-8") as f:
         f.write(text)
-write("CNAME", DOMAIN + "\n")
+write("CNAME", DOMAIN)  # no trailing newline, matches the file GitHub writes
 write(".nojekyll", "")
 write("robots.txt", "User-agent: *\nAllow: /\n\nSitemap: %ssitemap.xml\n" % SITE_URL)
 order = ["index.html", "parts.html", "brands.html", "about.html", "contact.html", "terms.html", "privacy.html"]
 names = order + sorted(n for n in pages if n.startswith("brand-"))
 write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-      + "".join("  <url><loc>%s</loc><lastmod>2026-12-23</lastmod></url>\n" % url_for(n) for n in names) + "</urlset>\n")
+      + "".join("  <url><loc>%s</loc><lastmod>2026-12-25</lastmod></url>\n" % url_for(n) for n in names) + "</urlset>\n")
 print("wrote %d pages" % len(pages))

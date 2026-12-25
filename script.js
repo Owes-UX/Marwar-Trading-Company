@@ -4,7 +4,7 @@
   if (!reduce) doc.classList.add('js-anim');
 
   var WA_NUMBER = '919928946786';
-  var EMAIL = 'marwartradingcompany@aol.com';
+  var EMAIL = 'info@marwartrading.com';
 
   // ---- mobile menu ----
   var header = document.getElementById('siteHeader');

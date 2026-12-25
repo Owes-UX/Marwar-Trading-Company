@@ -9,13 +9,13 @@ BASE_PATH = "/"
 PHONE = "+91 99289 46786"
 TEL = "tel:+919928946786"
 WA = "https://wa.me/919928946786"
-EMAIL = "marwartradingcompany@aol.com"
+EMAIL = "info@marwartrading.com"
 GSTIN = "08AAWPH6651E1ZD"
 HINDI = "\u092e\u093e\u0930\u0935\u093e\u0921\u093c \u091f\u094d\u0930\u0947\u0921\u093f\u0902\u0917 \u0915\u092e\u094d\u092a\u0928\u0940"
 STORE_MAP = "https://maps.app.goo.gl/JrNqwB4m3ntbDbzn7"
 STORE_EMBED = ("https://maps.google.com/maps?q=" + urllib.parse.quote("MARWAR TRADING COMPANY, Near Tempo Stand, Kabir Nagar, Jodhpur")
                + "&ll=26.298762,72.994828&z=16&output=embed")
-UPDATED = "23 December 2026"
+UPDATED = "25 December 2026"
 
 def wa(text="Hello Marwar Trading Company, I have a parts enquiry."):
     return WA + "?text=" + urllib.parse.quote(text)
